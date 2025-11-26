@@ -15,12 +15,22 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <ImageView
+        <FrameLayout
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:layout_marginTop="40dp"
-            android:src="@mipmap/ic_launcher"
-            android:contentDescription="App Logo" />
+            android:background="@drawable/rounded_logo_bg"
+            android:clipToOutline="true">
+            
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/logo"
+                android:scaleType="centerCrop"
+                android:scaleX="1.2"
+                android:scaleY="1.2"
+                android:contentDescription="App Logo" />
+        </FrameLayout>
 
         <TextView
             android:layout_width="wrap_content"
