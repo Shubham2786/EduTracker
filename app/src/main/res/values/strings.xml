@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EduTracker</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_students">Students</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="update">Update</string>
+    <string name="logout">Logout</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- Login & Register -->
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="already_have_account">Already have an account?</string>
+
+    <!-- Student -->
+    <string name="add_student">Add Student</string>
+    <string name="edit_student">Edit Student</string>
+    <string name="student_name">Student Name</string>
+    <string name="roll_number">Roll Number</string>
+    <string name="class_name">Class</string>
+    <string name="phone">Phone</string>
+    <string name="attendance">Attendance</string>
+
+    <!-- Score -->
+    <string name="add_score">Add Score</string>
+    <string name="test_name">Test Name</string>
+    <string name="subject">Subject</string>
+    <string name="score">Score</string>
+    <string name="date">Date</string>
+
+    <!-- Dashboard -->
+    <string name="total_students">Total Students</string>
+    <string name="average_score">Average Score</string>
+    <string name="top_performer">Top Performer</string>
+    <string name="passing_rate">Passing Rate</string>
+    <string name="avg_attendance">Avg Attendance</string>
+
+    <!-- Messages -->
+    <string name="login_success">Login successful!</string>
+    <string name="login_failed">Invalid email or password</string>
+    <string name="register_success">Registration successful! Please login.</string>
+    <string name="register_failed">Registration failed. Please try again.</string>
+    <string name="student_added">Student added successfully!</string>
+    <string name="student_updated">Student updated successfully!</string>
+    <string name="student_deleted">Student deleted successfully!</string>
+    <string name="score_added">Score added successfully!</string>
+    <string name="profile_updated">Profile updated successfully!</string>
+
+    <!-- Errors -->
+    <string name="error_name_required">Name is required</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Invalid email format</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_password_length">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_roll_required">Roll number is required</string>
+    <string name="error_class_required">Class is required</string>
+    <string name="error_score_invalid">Score must be between 0-100</string>
+
+    <!-- Empty States -->
+    <string name="empty_students">No students found\n\nTap + to add a student</string>
+    <string name="empty_analytics">No analytics data available\n\nAdd students and scores to see analytics</string>
+
+    <!-- Dialog -->
+    <string name="confirm_delete_title">Delete Student</string>
+    <string name="confirm_delete_message">Are you sure you want to delete this student? All associated scores will also be deleted.</string>
+    <string name="confirm_logout_title">Logout</string>
+    <string name="confirm_logout_message">Are you sure you want to logout?</string>
+</resources>
