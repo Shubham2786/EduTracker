@@ -15,6 +15,17 @@ import com.example.studentprogressanalyzer.utils.SessionManager;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import android.provider.MediaStore;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.InputStream;
+import de.hdodenhof.circleimageview.CircleImageView;
+import android.Manifest;
+import android.content.pm.PackageManager;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 public class TeacherProfileActivity extends AppCompatActivity {
     
@@ -23,6 +34,9 @@ public class TeacherProfileActivity extends AppCompatActivity {
     private MaterialButton saveButton, changePasswordButton;
     private TextView assignmentsText, workSummaryText, roleText, noAssignmentsText;
     private LinearLayout assignmentsContainer;
+    private CircleImageView profileImageView;
+    private static final int PICK_IMAGE_REQUEST = 1;
+    private static final int PERMISSION_REQUEST_CODE = 100;
     
     private SessionManager sessionManager;
     private UserDAO userDAO;
@@ -58,6 +72,7 @@ public class TeacherProfileActivity extends AppCompatActivity {
         roleText = findViewById(R.id.roleText);
         assignmentsContainer = findViewById(R.id.assignmentsContainer);
         noAssignmentsText = findViewById(R.id.noAssignmentsText);
+        profileImageView = findViewById(R.id.profileImageView);
         
         sessionManager = new SessionManager(this);
         userDAO = new UserDAO(this);
@@ -97,6 +112,51 @@ public class TeacherProfileActivity extends AppCompatActivity {
     private void setupButtons() {
         saveButton.setOnClickListener(v -> saveProfile());
         changePasswordButton.setOnClickListener(v -> showChangePasswordDialog());
+        profileImageView.setOnClickListener(v -> selectImage());
+    }
+    
+    private void selectImage() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) 
+                != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, 
+                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 
+                PERMISSION_REQUEST_CODE);
+        } else {
+            openImagePicker();
+        }
+    }
+    
+    private void openImagePicker() {
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        startActivityForResult(intent, PICK_IMAGE_REQUEST);
+    }
+    
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openImagePicker();
+            } else {
+                Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+    
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null) {
+            Uri imageUri = data.getData();
+            try {
+                InputStream inputStream = getContentResolver().openInputStream(imageUri);
+                Bitmap bitmap = BitmapFactory.decodeStream(inputStream);
+                profileImageView.setImageBitmap(bitmap);
+                Toast.makeText(this, "Profile picture updated", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Failed to load image", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
     
     private void loadProfile() {
@@ -108,7 +168,15 @@ public class TeacherProfileActivity extends AppCompatActivity {
             employeeIdEdit.setText(currentUser.getEmployeeId());
             phoneEdit.setText(currentUser.getPhone());
             emailEdit.setText(currentUser.getEmail());
+            
+            // Lock fields for non-admin users
+            boolean isAdmin = "admin".equalsIgnoreCase(currentUser.getRole()) || 
+                             "hod".equalsIgnoreCase(currentUser.getRole());
             emailEdit.setEnabled(false);
+            employeeIdEdit.setEnabled(isAdmin);
+            departmentSpinner.setEnabled(isAdmin);
+            designationSpinner.setEnabled(isAdmin);
+            
             roleText.setText("Role: " + currentUser.getRole().toUpperCase());
             
             if (currentUser.getDepartment() != null) {

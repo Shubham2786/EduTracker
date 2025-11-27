@@ -118,6 +118,44 @@
             android:parentActivityName=".activities.MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Teacher Dashboard Activity -->
+        <activity
+            android:name=".activities.TeacherDashboardActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <!-- Teacher Attendance Activity -->
+        <activity
+            android:name=".activities.TeacherAttendanceActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.TeacherDashboardActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Teacher Marks Activity -->
+        <activity
+            android:name=".activities.TeacherMarksActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.TeacherDashboardActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Teacher Reports Activity -->
+        <activity
+            android:name=".activities.TeacherReportsActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.TeacherDashboardActivity" />
+
+        <!-- Teacher Alerts Activity -->
+        <activity
+            android:name=".activities.TeacherAlertsActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.TeacherDashboardActivity" />
+
+        <!-- Hierarchical Student Activity -->
+        <activity
+            android:name=".activities.HierarchicalStudentActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.TeacherDashboardActivity" />
+
     </application>
 
 </manifest>

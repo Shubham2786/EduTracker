@@ -384,4 +384,36 @@ public class StudentDAO {
         db.close();
         return studentList;
     }
+
+    public ArrayList<Student> getStudentsByYearDivisionBatch(String year, String division, String batch) {
+        ArrayList<Student> studentList = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        
+        String selection = DatabaseHelper.COLUMN_STUDENT_YEAR + " = ? AND " +
+                          DatabaseHelper.COLUMN_STUDENT_DIVISION + " = ? AND " +
+                          DatabaseHelper.COLUMN_STUDENT_BATCH + " = ?";
+        String[] selectionArgs = {year, division, batch};
+        
+        Cursor cursor = db.query(
+                DatabaseHelper.TABLE_STUDENTS,
+                null,
+                selection,
+                selectionArgs,
+                null,
+                null,
+                DatabaseHelper.COLUMN_STUDENT_NAME + " ASC"
+        );
+        
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Student student = extractStudentFromCursor(cursor);
+                loadStudentScores(student);
+                studentList.add(student);
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+        
+        db.close();
+        return studentList;
+    }
 }

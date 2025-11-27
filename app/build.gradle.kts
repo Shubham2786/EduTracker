@@ -47,4 +47,7 @@ dependencies {
 
     // For PDF generation
     implementation("com.itextpdf:itext7-core:7.2.5")
+
+    // CircleImageView for profile pictures
+    implementation("de.hdodenhof:circleimageview:3.1.0")
 }

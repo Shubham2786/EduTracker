@@ -12,20 +12,15 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import com.example.studentprogressanalyzer.R;
-import com.example.studentprogressanalyzer.activities.AddScoreActivity;
 import com.example.studentprogressanalyzer.activities.LoginActivity;
-import com.example.studentprogressanalyzer.activities.ProfileActivity;
 import com.example.studentprogressanalyzer.activities.TeacherProfileActivity;
-import com.example.studentprogressanalyzer.database.StudentDAO;
 import com.example.studentprogressanalyzer.utils.SessionManager;
 
 public class ProfileFragment extends Fragment {
 
     private TextView userNameText, userEmailText, userRoleText;
-    private TextView totalStudentsText, totalScoresText;
-    private Button editProfileButton, addScoreButton, logoutButton;
+    private Button editProfileButton, logoutButton, teacherCornerButton;
     private SessionManager sessionManager;
-    private StudentDAO studentDAO;
 
     @Nullable
     @Override
@@ -34,27 +29,24 @@ public class ProfileFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_profile, container, false);
 
         sessionManager = new SessionManager(getContext());
-        studentDAO = new StudentDAO(getContext());
 
         userNameText = view.findViewById(R.id.userName);
         userEmailText = view.findViewById(R.id.userEmail);
         userRoleText = view.findViewById(R.id.userRole);
-        totalStudentsText = view.findViewById(R.id.totalStudentsProfile);
-        totalScoresText = view.findViewById(R.id.totalScoresProfile);
         editProfileButton = view.findViewById(R.id.editProfileButton);
-        addScoreButton = view.findViewById(R.id.addScoreButton);
         logoutButton = view.findViewById(R.id.logoutButton);
+        teacherCornerButton = view.findViewById(R.id.teacherCornerButton);
 
         loadUserInfo();
-        loadStats();
 
         editProfileButton.setOnClickListener(v -> {
             Intent intent = new Intent(getContext(), TeacherProfileActivity.class);
             startActivity(intent);
         });
-
-        addScoreButton.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), AddScoreActivity.class);
+        
+        teacherCornerButton.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), com.example.studentprogressanalyzer.activities.TeacherDashboardActivity.class);
+            intent.putExtra("user", new com.example.studentprogressanalyzer.database.UserDAO(getContext()).getUserById(sessionManager.getUserId()));
             startActivity(intent);
         });
 
@@ -75,16 +67,7 @@ public class ProfileFragment extends Fragment {
         userRoleText.setText(role.toUpperCase());
     }
 
-    private void loadStats() {
-        int studentCount = studentDAO.getAllStudents().size();
-        totalStudentsText.setText(String.valueOf(studentCount));
 
-        int scoreCount = 0;
-        for (int i = 1; i <= studentCount; i++) {
-            scoreCount += studentDAO.getStudentScores(i).size();
-        }
-        totalScoresText.setText(String.valueOf(scoreCount));
-    }
 
     private void confirmLogout() {
         new AlertDialog.Builder(getContext())
@@ -105,6 +88,5 @@ public class ProfileFragment extends Fragment {
     public void onResume() {
         super.onResume();
         loadUserInfo();
-        loadStats();
     }
 }

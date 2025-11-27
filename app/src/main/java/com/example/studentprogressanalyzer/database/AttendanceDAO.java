@@ -266,4 +266,28 @@ public class AttendanceDAO {
         }
         return record;
     }
+    
+    public boolean isAttendanceMarkedForDate(String date) {
+        SQLiteDatabase db = null;
+        Cursor cursor = null;
+        
+        try {
+            db = dbHelper.getReadableDatabase();
+            String query = "SELECT COUNT(*) as count FROM " + DatabaseHelper.TABLE_ATTENDANCE +
+                          " WHERE " + DatabaseHelper.COLUMN_ATTENDANCE_DATE + " = ?";
+            
+            cursor = db.rawQuery(query, new String[]{date});
+            
+            if (cursor != null && cursor.moveToFirst()) {
+                return cursor.getInt(cursor.getColumnIndexOrThrow("count")) > 0;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (cursor != null) cursor.close();
+            if (db != null) db.close();
+        }
+        
+        return false;
+    }
 }

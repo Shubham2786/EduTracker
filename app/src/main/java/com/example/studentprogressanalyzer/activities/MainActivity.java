@@ -98,6 +98,15 @@ public class MainActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
+                Fragment currentFragment = fragmentManager.findFragmentById(R.id.fragmentContainer);
+                if (currentFragment instanceof StudentsFragment) {
+                    StudentsFragment studentsFragment = (StudentsFragment) currentFragment;
+                    if (!studentsFragment.currentLevel.equals("YEAR")) {
+                        studentsFragment.navigateBack();
+                        return;
+                    }
+                }
+                
                 if (bottomNav.getSelectedItemId() == R.id.nav_dashboard) {
                     finishAffinity();
                 } else {

@@ -1,6 +1,8 @@
 package com.example.studentprogressanalyzer.models;
 
-public class TeacherAssignment {
+import java.io.Serializable;
+
+public class TeacherAssignment implements Serializable {
     private int id;
     private int teacherId;
     private String academicYear;
